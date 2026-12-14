@@ -94,3 +94,13 @@ cat /sys/class/bluetooth/hci0/device/../power/wakeup
 sudo nmcli connection modify "Wired connection 1" 802-3-ethernet.wake-on-lan default
 sudo rm /etc/udev/rules.d/90-bt-wake.rules
 ```
+
+## Disclaimer
+
+This script changes system settings (NetworkManager and udev rules) and needs `sudo` to run. Read it before running it, and use it at your own risk.
+
+It is provided "as is", without warranty of any kind. The author accepts no liability for any damage, data loss, hardware issues or other problems from using it.
+
+## Licence
+
+Released under the [MIT License](LICENSE.md). You're free to use, copy, modify and share it, as long as you keep the copyright and licence notice.
