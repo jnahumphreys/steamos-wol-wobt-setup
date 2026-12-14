@@ -1,7 +1,7 @@
 #!/bin/bash
 # SteamOS wake setup
 #  1. Wake-on-LAN on the wired ethernet connection
-#  2. Bluetooth wake from Sleep (e.g. DualSense PS button)
+#  2. Bluetooth wake from Sleep (e.g. a controller home button)
 #
 # Before running: set a sudo password with `passwd` (fresh installs have none).
 # Run in Desktop Mode > Konsole:  bash steamos-wake-setup.sh
@@ -45,4 +45,4 @@ echo "Adapter: $V:$P"
 echo "Wake allowed: $(cat $BTDEV/power/wakeup)"
 
 echo
-echo "Done. Pair your DualSense again if this is a fresh install."
+echo "Done. Pair your Bluetooth controller again if this is a fresh install."

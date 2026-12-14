@@ -3,11 +3,20 @@
 Sets up two ways to wake a SteamOS desktop PC:
 
 - **Wake-on-LAN** over wired ethernet (from Sleep or Shut Down)
-- **Bluetooth wake** from Sleep, e.g. pressing the PS button on a DualSense
+- **Bluetooth wake** from Sleep, by pressing the home button on a paired controller (DualSense, Xbox, Switch Pro, etc.)
 
 Both settings survive restarts and SteamOS updates. Run the script again after reinstalling SteamOS.
 
-## Tested hardware
+## Compatibility
+
+The script isn't tied to any motherboard. It should work on any SteamOS PC with:
+
+- A wired ethernet port that supports Wake-on-LAN
+- A USB-based Bluetooth adapter (most onboard Wi-Fi/Bluetooth cards and USB dongles)
+
+Your motherboard must also support waking from these devices. The BIOS setting names below are for ASRock boards and vary by brand.
+
+### Tested on
 
 | Component | Model |
 |---|---|
@@ -27,7 +36,7 @@ Both settings survive restarts and SteamOS updates. Run the script again after r
    ```
    bash steamos-wake-setup.sh
    ```
-4. Pair your DualSense again if this is a fresh install.
+4. Pair your controller again if this is a fresh install.
 
 The script prints your MAC address and IP/mask for setting up your WoL app.
 
@@ -45,7 +54,7 @@ The script prints your MAC address and IP/mask for setting up your WoL app.
 
 ## BIOS settings
 
-These aren't changed by the script or a reinstall, but must be set. On ASRock boards, look under **Advanced → ACPI Configuration**:
+These aren't changed by the script or a reinstall, but must be set. The names below are from ASRock boards (under **Advanced → ACPI Configuration**). Other brands use similar names, often under power management or APM settings:
 
 | Setting | Value |
 |---|---|
@@ -65,7 +74,8 @@ These aren't changed by the script or a reinstall, but must be set. On ASRock bo
 
 - Only works from **Sleep**, not Shut Down.
 - The controller must be paired and connected before the PC sleeps.
-- Wait about 10 seconds after sleeping, then press the PS button.
+- Wait about 10 seconds after sleeping, then press the controller's home button (PS, Xbox, etc.).
+- Some controllers don't try to reconnect when you press the button, so they can't wake the PC.
 
 ## Checking it's working
 
